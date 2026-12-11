@@ -182,6 +182,38 @@ describe('store overview', () => {
     expect(requests(fetchMock)).toContain('GET /api/stores/store-01/overview?date=2026-12-03')
   })
 
+  it('links back to the store list when the account has more than one store', async () => {
+    const user = userEvent.setup()
+    fakeServer({
+      'GET /api/auth/session': SIGNED_IN,
+      'GET /api/stores': [
+        200,
+        { stores: [...STORES, { code: 'store-02', name: 'Karşıyaka', time_zone: 'Europe/Istanbul' }] },
+      ],
+      'GET /api/stores/store-01/overview': [200, OVERVIEW],
+    })
+    renderAt('/stores/store-01?date=2026-12-05')
+
+    const link = await screen.findByRole('link', { name: /See all stores/ })
+    expect(link).toHaveAttribute('href', '/?date=2026-12-05')
+    await user.click(link)
+
+    expect(await screen.findByRole('heading', { name: 'Your stores' })).toBeInTheDocument()
+    expect(screen.getByText('Karşıyaka')).toBeInTheDocument()
+  })
+
+  it('shows no link to the store list when the account has only one store', async () => {
+    fakeServer({
+      'GET /api/auth/session': SIGNED_IN,
+      'GET /api/stores': [200, { stores: STORES }],
+      'GET /api/stores/store-01/overview': [200, OVERVIEW],
+    })
+    renderAt('/stores/store-01')
+
+    expect(await screen.findByRole('heading', { name: 'Bornova' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /See all stores/ })).not.toBeInTheDocument()
+  })
+
   it('keeps the date in the address when the only store opens', async () => {
     const fetchMock = fakeServer({
       'GET /api/auth/session': SIGNED_IN,

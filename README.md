@@ -71,6 +71,7 @@ The development server forwards every `/api` request to the central server, so t
 | `/stores/<store code>?date=YYYY-MM-DD` | The overview for the given date, for example `?date=2026-12-05`. |
 
 - Without a session, every screen except sign-in sends the user to sign-in, and no store data is requested. After signing in, the user returns to the address they asked for.
+- When the account has more than one store, the overview has a *See all stores* link back to the list; it keeps `?date=`.
 - Whenever the server answers `401`, the dashboard returns to the sign-in screen.
 - In the chart, a measured hour without entries is labelled 0, and an hour that the edge did not measure is shaded grey, without a bar. A day without any data shows an empty state.
 - A store that does not exist or is not linked to the account shows the same message in both cases.

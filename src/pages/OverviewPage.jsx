@@ -15,6 +15,9 @@ export default function OverviewPage() {
   // Without ?date=, the server uses today in the store's time zone.
   const date = searchParams.get('date') || undefined
   const { data, error, loading } = useServerData(paths.overview(storeCode, date))
+  // The way back to the store list is shown only when there is a list to go back to.
+  const { data: storeList } = useServerData(paths.stores)
+  const hasOtherStores = (storeList?.stores.length ?? 0) > 1
 
   if (loading) return <p className="status">Loading the store overview…</p>
   if (error) {
@@ -33,6 +36,11 @@ export default function OverviewPage() {
 
   return (
     <section className="overview">
+      {hasOtherStores && (
+        <Link to={date ? `/?${new URLSearchParams({ date })}` : '/'} className="all-stores">
+          ← See all stores
+        </Link>
+      )}
       <header className="overview-header">
         <div>
           <h1>{data.store.name}</h1>

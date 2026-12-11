@@ -220,6 +220,16 @@ a:focus-visible {
   gap: 16px;
 }
 
+.all-stores {
+  align-self: flex-start;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.all-stores:hover {
+  text-decoration: underline;
+}
+
 .overview-header {
   display: flex;
   align-items: flex-end;
