@@ -63,9 +63,17 @@ export default function OverviewPage() {
           <div className="card">
             <h2>Entries per hour</h2>
             {measured ? (
-              <Suspense fallback={<div className="chart" />}>
-                <EntriesChart entriesByHour={data.entries_by_hour} />
-              </Suspense>
+              <>
+                <Suspense fallback={<div className="chart" />}>
+                  <EntriesChart entriesByHour={data.entries_by_hour} />
+                </Suspense>
+                {data.entries_by_hour.some(({ entry_count: count }) => count === null) && (
+                  <p className="chart-note">
+                    <span className="swatch" aria-hidden="true" /> Grey hours were not measured.
+                    A measured hour without entries shows 0.
+                  </p>
+                )}
+              </>
             ) : (
               <p className="empty">No entry counts for this date.</p>
             )}

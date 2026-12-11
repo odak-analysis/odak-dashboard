@@ -1,11 +1,11 @@
 import { BarChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent } from 'echarts/components'
+import { GridComponent, MarkAreaComponent, TooltipComponent } from 'echarts/components'
 import * as echarts from 'echarts/core'
 import { SVGRenderer } from 'echarts/renderers'
 import { useEffect, useRef } from 'react'
 import { chartOption } from './chartOption.js'
 
-echarts.use([BarChart, GridComponent, TooltipComponent, SVGRenderer])
+echarts.use([BarChart, GridComponent, MarkAreaComponent, TooltipComponent, SVGRenderer])
 
 /** Entries per hour as a bar chart, hours 00–23. */
 export default function EntriesChart({ entriesByHour }) {

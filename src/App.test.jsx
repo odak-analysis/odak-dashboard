@@ -161,6 +161,7 @@ describe('store overview', () => {
     expect(bars).toHaveLength(24)
     expect(bars[10]).toHaveTextContent('10:15')
     expect(bars[0]).toHaveTextContent('0:null')
+    expect(screen.getByText(/Grey hours were not measured/)).toBeInTheDocument()
 
     const rows = within(screen.getByRole('table')).getAllByRole('row')
     expect(rows[1]).toHaveTextContent(/Dairy\s*6\s*32\.6 s/)

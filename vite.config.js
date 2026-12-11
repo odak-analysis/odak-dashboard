@@ -16,6 +16,10 @@ export default defineConfig({
       '/api': { target: serverUrl },
     },
   },
+  build: {
+    // ECharts (about 500 kB) is its own chunk, loaded only with the overview chart.
+    chunkSizeWarningLimit: 600,
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.js'],

@@ -266,6 +266,24 @@ a:focus-visible {
   height: 280px;
 }
 
+.chart-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: #eef0f3;
+}
+
 .aisles {
   width: 100%;
   border-collapse: collapse;
