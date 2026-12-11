@@ -14,6 +14,8 @@
 //   ODAK_TIME_ZONE   The store's time zone. Default: Europe/Istanbul
 //   ODAK_SERVER_URL  Default: http://localhost:8000
 
+import { pathToFileURL } from 'node:url'
+
 const token = process.env.ODAK_EDGE_TOKEN
 const store = process.env.ODAK_STORE ?? 'store-01'
 const timeZone = process.env.ODAK_TIME_ZONE ?? 'Europe/Istanbul'
@@ -103,4 +105,6 @@ async function main() {
   console.log(expected(FIXED_DATE, DAYS.fixed))
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main()
+// Compare as file URLs: on Windows, process.argv[1] is a path such as
+// C:\odak\scripts\send-test-data.mjs, which never equals a plain "file://" + path.
+if (import.meta.url === pathToFileURL(process.argv[1]).href) await main()
