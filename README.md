@@ -36,7 +36,30 @@ The development server forwards every `/api` request to the central server, so t
 
 ### Test data
 
-To see numbers, create a store with aisles `aisle-01` and `aisle-02` in the server admin, link your account to it, generate its edge token, and send a payload as shown in the *Edge: send aggregates* section of the server README.
+`npm run test-data` sends test aggregates to the local server, as the edge would, for two days: today in the store's time zone and 2026-12-05.
+
+1. In the server admin (http://localhost:8000/admin/):
+   - create a store with code `store-01` and time zone `Europe/Istanbul`, with the aisles `aisle-01` (Dairy) and `aisle-02` (Bakery);
+   - link your account to it under *Store memberships*;
+   - select the store in the store list and run *Generate a new edge token*. Copy the token.
+2. Send the test data:
+
+   ```sh
+   ODAK_EDGE_TOKEN=<edge token> npm run test-data
+   ```
+
+   On Windows PowerShell: `$env:ODAK_EDGE_TOKEN="<edge token>"; npm run test-data`.
+
+   Sending it again changes nothing. For another store, set `ODAK_STORE` and `ODAK_TIME_ZONE`; for another server, `ODAK_SERVER_URL`.
+
+3. The script prints the numbers the overview must show:
+
+   | Address | Total entries | Dairy | Bakery |
+   |---|---|---|---|
+   | `/stores/store-01` (today) | 74 | 9 visits, 28.8 s | 5 visits, 42.0 s |
+   | `/stores/store-01?date=2026-12-05` | 22 | 6 visits, 32.6 s | 0 visits, – |
+
+   Today has a measured hour without entries (14:00), shown as 0, and hours that were not measured, shaded grey. To compare with the server endpoint itself, open http://localhost:5173/api/stores/store-01/overview (or add `?date=2026-12-05`) in the same browser while signed in.
 
 ## Screens
 
@@ -49,7 +72,7 @@ To see numbers, create a store with aisles `aisle-01` and `aisle-02` in the serv
 
 - Without a session, every screen except sign-in sends the user to sign-in, and no store data is requested. After signing in, the user returns to the address they asked for.
 - Whenever the server answers `401`, the dashboard returns to the sign-in screen.
-- An hour that the edge did not measure has no bar in the chart. A day without any data shows an empty state.
+- In the chart, a measured hour without entries is labelled 0, and an hour that the edge did not measure is shaded grey, without a bar. A day without any data shows an empty state.
 - A store that does not exist or is not linked to the account shows the same message in both cases.
 
 ## Scripts
@@ -59,6 +82,7 @@ To see numbers, create a store with aisles `aisle-01` and `aisle-02` in the serv
 | `npm run dev` | Development server on http://localhost:5173 |
 | `npm test` | Runs the tests once ([Vitest](https://vitest.dev/) and Testing Library, no server needed) |
 | `npm run lint` | Checks the code with oxlint |
+| `npm run test-data` | Sends test aggregates to the local server (see *Test data*) |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serves the production build locally |
 
