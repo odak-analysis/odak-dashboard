@@ -38,6 +38,8 @@ The development server forwards every `/api` request to the central server, so t
 
 `npm run test-data` sends test aggregates to the local server, as the edge would, for two days: today in the store's time zone and 2026-12-05.
 
+Test data is only for development. For the end-to-end demo with the real edge run, do not run it; follow the [demo runbook](https://github.com/odak-analysis/odak-edge/blob/main/docs/demo-runbook.md) instead.
+
 1. In the server admin (http://localhost:8000/admin/):
    - create a store with code `store-01` and time zone `Europe/Istanbul`, with the aisles `aisle-01` (Dairy) and `aisle-02` (Bakery);
    - link your account to it under *Store memberships*;
